@@ -156,14 +156,14 @@
   .details-btn{display:none}
 
   /* ---------- Orb stage ---------- */
-  .stage{padding:8px 16px 2px;text-align:center;flex:0 0 auto}
+  .stage{padding:14px 16px 4px;text-align:center;flex:0 0 auto}
   .orb-stage{
-    --orb-size:clamp(168px,27vh,222px);
-    position:relative;width:var(--orb-size);height:var(--orb-size);
-    margin:6px auto 10px;transition:width .35s ease,height .35s ease;
+    --orb-size:min(clamp(300px,44vh,420px),88vw);
+    position:relative;width:var(--orb-size);height:var(--orb-size);pointer-events:none;
+    margin:10px auto 14px;transition:width .35s ease,height .35s ease;
   }
-  .app.has-chat .orb-stage{--orb-size:clamp(118px,19vh,150px)}
-  .app.no-key .orb-stage{--orb-size:clamp(136px,20vh,166px)}
+  .app.has-chat .orb-stage{--orb-size:min(clamp(240px,36vh,340px),84vw)}
+  .app.no-key .orb-stage{--orb-size:min(clamp(270px,40vh,380px),86vw)}
   .orb-ring{
     position:absolute;inset:-13%;width:126%;height:126%;
     animation:ringSpin 46s linear infinite;opacity:.75;
@@ -192,11 +192,11 @@
   }
   @keyframes orbBreathe{0%,100%{transform:scale(1)}50%{transform:scale(1.028)}}
   .waveform{
-    position:relative;display:flex;align-items:center;gap:3px;height:46%;
+    position:relative;display:flex;align-items:center;gap:clamp(3px,.45vw,6px);height:46%;
     padding:0 12%;width:100%;justify-content:center;
   }
   .waveform span{
-    flex:0 0 auto;width:3px;border-radius:99px;height:var(--h,30%);
+    flex:0 0 auto;width:clamp(3px,.5vw,5px);border-radius:99px;height:var(--h,30%);
     background:linear-gradient(180deg,#a5f3fc,#22d3ee 45%,#c084fc);
     box-shadow:0 0 7px rgba(34,211,238,.75);
     transform-origin:center;
@@ -214,21 +214,25 @@
     animation-duration:1.5s;
   }
   .stage-query{
-    margin:0 auto;max-width:560px;min-height:24px;
-    color:#67e8f9;font-size:15px;line-height:1.55;
+    margin:0 auto;max-width:620px;min-height:27px;
+    color:#67e8f9;font-size:16.5px;line-height:1.55;
     white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
   }
-  .stage-label{margin:1px 0 0;font-size:clamp(21px,3.4vw,29px);font-weight:500;line-height:1.35;letter-spacing:.01em}
+  .stage-label{margin:2px 0 0;font-size:clamp(27px,3.6vw,38px);font-weight:600;line-height:1.35;letter-spacing:.01em}
   .stage-mic{
-    width:34px;height:34px;margin:5px auto 0;border-radius:50%;
+    width:44px;height:44px;margin:8px auto 0;border-radius:50%;
     display:grid;place-items:center;color:#67e8f9;
     background:rgba(34,211,238,.14);border:1px solid rgba(34,211,238,.45);
-    opacity:0;transform:scale(.8);transition:opacity .2s ease,transform .2s ease;
+    transition:opacity .2s ease,transform .2s ease,background .2s ease;
   }
-  .stage-mic svg{width:17px;height:17px}
-  .app[data-state="listening"] .stage-mic{opacity:1;transform:scale(1);animation:micPulse 1.1s ease-in-out infinite}
-  .app[data-state="blocked"] .stage-mic{opacity:1;transform:scale(1);color:var(--amber);background:rgba(251,191,36,.14);border-color:rgba(251,191,36,.5)}
-  .app[data-state="blocked"] .stage-label{color:var(--amber);font-size:clamp(17px,2.6vw,21px)}
+  .stage-mic:hover{background:rgba(34,211,238,.26)}
+  .stage-mic:active{transform:scale(.93)}
+  .stage-mic.paused{opacity:.45}
+  .stage-mic svg{width:21px;height:21px}
+  .app[data-state="listening"] .stage-mic{animation:micPulse 1.1s ease-in-out infinite}
+  @keyframes micPulse{0%,100%{box-shadow:0 0 0 0 rgba(34,211,238,.5)}50%{box-shadow:0 0 0 12px rgba(34,211,238,0)}}
+  .app[data-state="blocked"] .stage-mic{color:var(--amber);background:rgba(251,191,36,.14);border-color:rgba(251,191,36,.5)}
+  .app[data-state="blocked"] .stage-label{color:var(--amber);font-size:clamp(20px,2.8vw,25px)}
 
   .scroll{flex:1;overflow-y:auto;scrollbar-width:thin;scrollbar-color:#2b2b6b transparent}
   .scroll::-webkit-scrollbar{width:6px}
@@ -239,14 +243,6 @@
   .hero{text-align:center;padding:12px 6px 8px}
   .hero h1{font-size:clamp(21px,3.6vw,27px);font-weight:700;line-height:1.35;margin:0 0 6px}
   .hero p{margin:0 auto;max-width:520px;color:var(--muted);font-size:15.5px;line-height:1.65}
-  .chips{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:20px auto 6px;max-width:640px}
-  .chip{
-    min-height:44px;padding:10px 17px;border-radius:999px;font-size:15px;font-weight:500;
-    background:var(--panel);border:1px solid var(--border-strong);color:var(--text);
-    transition:border-color .15s ease,background .15s ease,transform .15s ease;
-  }
-  .chip:hover{border-color:rgba(34,211,238,.65);background:var(--panel-2)}
-  .chip:active{transform:scale(.97)}
 
   /* ---------- No-key notice ---------- */
   .notice{
@@ -347,65 +343,6 @@
   @keyframes blink{0%,100%{opacity:.25;transform:translateY(0)}50%{opacity:1;transform:translateY(-3px)}}
   .typing-text{font-size:13.5px;color:var(--faint)}
 
-  /* ---------- Composer ---------- */
-  .composer-wrap{padding:10px 20px 10px}
-  .suggestion-bar{
-    max-width:760px;margin:0 auto;display:flex;flex-wrap:wrap;gap:8px;
-    justify-content:center;padding-bottom:10px;
-  }
-  .suggestion-bar:empty{display:none;padding:0}
-  .suggestion-bar .chip{min-height:40px;padding:8px 15px;font-size:14px}
-  .composer{
-    max-width:760px;margin:0 auto;display:flex;align-items:flex-end;gap:9px;
-    background:rgba(18,18,60,.72);border:1px solid var(--border-strong);border-radius:22px;
-    padding:8px 8px 8px 16px;box-shadow:var(--shadow);
-    backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
-    transition:border-color .15s ease,box-shadow .15s ease;
-  }
-  .composer:focus-within{border-color:rgba(34,211,238,.7);box-shadow:0 0 0 3px rgba(34,211,238,.16),0 0 28px rgba(34,211,238,.18)}
-  .composer textarea{
-    flex:1;min-width:0;border:none;background:transparent;color:var(--text);
-    font-family:inherit;font-size:16px;line-height:1.55;resize:none;
-    padding:9px 4px;max-height:140px;min-height:42px;
-  }
-  .composer textarea:focus{outline:none}
-  .composer textarea::placeholder{color:var(--faint)}
-  .round-btn{
-    flex:0 0 auto;width:44px;height:44px;border-radius:50%;border:none;
-    display:grid;place-items:center;transition:transform .15s ease,background .15s ease,color .15s ease;
-  }
-  .round-btn svg{width:20px;height:20px}
-  .round-btn:active{transform:scale(.93)}
-  .send-btn{background:linear-gradient(135deg,#06b6d4,#2563eb);color:#fff;box-shadow:0 8px 22px rgba(34,211,238,.35)}
-  .send-btn:hover{background:linear-gradient(135deg,#22d3ee,#3b82f6)}
-  .send-btn:disabled{opacity:.4;box-shadow:none;cursor:default}
-  .send-btn.stop{background:rgba(251,113,133,.18);color:var(--red);box-shadow:none;border:1px solid rgba(251,113,133,.5)}
-
-  /* ---------- Floating control bar ---------- */
-  .control-wrap{
-    padding:2px 16px calc(14px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
-    display:flex;flex-direction:column;align-items:center;gap:7px;flex:0 0 auto;
-  }
-  .control-bar{
-    display:flex;align-items:center;gap:6px;padding:8px 14px;border-radius:20px;
-    background:rgba(24,24,74,.78);border:1px solid rgba(103,232,249,.18);
-    box-shadow:0 16px 40px rgba(0,0,0,.5),0 0 26px rgba(34,211,238,.12);
-    backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
-  }
-  .control-btn{
-    width:48px;height:48px;border-radius:15px;border:none;background:transparent;
-    color:var(--muted);display:grid;place-items:center;
-    transition:background .15s ease,color .15s ease,transform .15s ease;
-  }
-  .control-btn svg{width:22px;height:22px}
-  .control-btn:hover{background:rgba(34,211,238,.14);color:#a5f3fc}
-  .control-btn:active{transform:scale(.93)}
-  .control-btn.mic-btn{color:#67e8f9}
-  .control-btn.listening{background:rgba(34,211,238,.22);color:#ecfeff;animation:micPulse 1.1s ease-in-out infinite}
-  .control-btn.paused{opacity:.45}
-  .listen-note{margin:0;font-size:12px;color:var(--faint);text-align:center;line-height:1.5;padding:0 10px}
-  @keyframes micPulse{0%,100%{box-shadow:0 0 0 0 rgba(34,211,238,.5)}50%{box-shadow:0 0 0 10px rgba(34,211,238,0)}}
-
   /* ---------- Details panel ---------- */
   .details{
     display:flex;flex-direction:column;min-height:0;overflow-y:auto;
@@ -421,25 +358,34 @@
   .details-close{display:none}
   .detail-label{font-size:12.5px;font-weight:600;color:#67e8f9;letter-spacing:.04em;margin:16px 0 4px}
   .detail-label:first-of-type{margin-top:0}
-  .detail-value{font-size:15px;line-height:1.6;color:var(--text);overflow-wrap:anywhere}
-  .detail-summary{font-size:14.5px;line-height:1.7;color:var(--muted);overflow-wrap:anywhere}
-  .detail-meta{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-top:6px}
-  .meta-card{
-    background:linear-gradient(180deg,rgba(34,34,92,.6),rgba(20,20,64,.6));
-    border:1px solid rgba(103,232,249,.1);border-radius:14px;padding:12px 13px;min-width:0;
+  .dash-grid{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-top:4px}
+  .stat-card{
+    background:linear-gradient(160deg,rgba(34,34,92,.68),rgba(18,18,60,.62));
+    border:1px solid rgba(103,232,249,.16);border-radius:16px;padding:14px 15px 12px;min-width:0;
+    box-shadow:inset 0 1px 0 rgba(165,243,252,.08);
   }
-  .meta-card .k{font-size:11.5px;color:var(--faint);line-height:1.4}
-  .meta-card .v{font-size:14.5px;font-weight:600;line-height:1.45;overflow-wrap:anywhere}
-  .link-card{
-    display:flex;align-items:center;gap:11px;padding:11px 13px;margin-bottom:9px;
-    background:linear-gradient(180deg,rgba(34,34,92,.6),rgba(20,20,64,.6));
-    border:1px solid rgba(103,232,249,.12);border-radius:14px;
-    color:var(--text);text-decoration:none;min-height:52px;
-    transition:border-color .15s ease;
+  .stat-num{font-size:31px;font-weight:700;line-height:1.15;color:#67e8f9;text-shadow:0 0 18px rgba(34,211,238,.45)}
+  .stat-label{font-size:13px;color:var(--muted);line-height:1.45;margin-top:2px}
+  .chart-card{
+    background:linear-gradient(160deg,rgba(34,34,92,.6),rgba(18,18,60,.58));
+    border:1px solid rgba(103,232,249,.16);border-radius:16px;padding:13px 12px 6px;margin-top:4px;
+    box-shadow:inset 0 1px 0 rgba(165,243,252,.08);
   }
-  .link-card:hover{border-color:rgba(34,211,238,.55)}
-  .link-card svg{width:18px;height:18px;flex:0 0 auto;color:#67e8f9}
-  .link-card span{min-width:0;font-size:13.5px;line-height:1.45;overflow-wrap:anywhere}
+  .chart-card svg{width:100%;height:auto;display:block}
+  .chart-note{font-size:12.5px;color:var(--faint);line-height:1.55;margin:2px 2px 8px;text-align:center}
+  .topic-item{
+    display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;
+    padding:11px 13px;margin-bottom:8px;text-align:left;min-height:48px;
+    background:linear-gradient(180deg,rgba(34,34,92,.6),rgba(20,20,64,.6));
+    border:1px solid rgba(103,232,249,.12);border-radius:13px;color:var(--text);
+    transition:border-color .15s ease,background .15s ease;
+  }
+  .topic-item:hover{border-color:rgba(34,211,238,.55);background:rgba(44,44,112,.65)}
+  .topic-title{
+    flex:1;min-width:0;font-size:14.5px;font-weight:500;line-height:1.5;overflow-wrap:anywhere;
+    display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
+  }
+  .topic-meta{flex:0 0 auto;font-size:11.5px;color:var(--faint);line-height:1.45;text-align:right}
   .detail-empty{font-size:14px;color:var(--faint);line-height:1.65}
   .shortcut-grid{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
   .shortcut-chip{
@@ -602,20 +548,18 @@
     .topbar{padding:10px 12px 2px;gap:9px}
     .orb{width:38px;height:38px}
     .who-name{font-size:17px}
-    .stage{padding:4px 14px 0}
-    .orb-stage{--orb-size:clamp(146px,24vh,176px);margin-top:2px}
-    .app.has-chat .orb-stage{--orb-size:clamp(102px,17vh,126px)}
-    .app.no-key .orb-stage{--orb-size:clamp(100px,15vh,118px)}
+    .stage{padding:8px 14px 0}
+    .orb-stage{--orb-size:min(78vw,42vh,340px);margin-top:4px}
+    .app.has-chat .orb-stage{--orb-size:min(70vw,36vh,300px)}
+    .app.no-key .orb-stage{--orb-size:min(72vw,38vh,320px)}
     .notice-icon{display:none}
     .notice-title{font-size:15px}
-    .stage-mic{width:30px;height:30px;margin-top:3px}
+    .stage-mic{width:38px;height:38px;margin-top:6px}
     .notice-actions{flex-wrap:nowrap}
     .notice-actions .btn{flex:1;justify-content:center;text-align:center;font-size:13.5px;padding:8px 9px}
-    .stage-label{font-size:22px}
+    .stage-label{font-size:27px}
     .column{padding:16px 14px 12px}
     .msg-wrap{max-width:86%}
-    .composer-wrap{padding:8px 12px 8px}
-    .control-wrap{padding-left:12px;padding-right:12px}
     .modal{padding:20px 18px 16px}
     .notice{padding:12px 14px;margin-bottom:12px}
     .notice-text{font-size:13.5px}
@@ -623,8 +567,6 @@
     .notice-actions .btn{min-height:40px;padding:8px 13px;font-size:14px}
     .hero{padding-top:4px}
     .hero p{display:none}
-    .chips{margin-top:13px;gap:8px}
-    .chip{min-height:42px;padding:9px 14px;font-size:14px}
   }
   @media (prefers-reduced-motion:reduce){
     *,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important}
@@ -670,7 +612,7 @@
         <div class="who-name" id="assistantName">Maisha</div>
         <div class="who-status"><span class="dot warn" id="statusDot"></span><span id="statusText">API কী যোগ করা হয়নি</span></div>
       </div>
-      <button type="button" class="icon-btn details-btn" id="detailsBtn" aria-label="আলাপের বিবরণ দেখুন" title="বিবরণ">
+      <button type="button" class="icon-btn details-btn" id="detailsBtn" aria-label="সারাংশ দেখুন" title="সারাংশ">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><circle cx="12" cy="8" r=".6" fill="currentColor"/></svg>
       </button>
       <button type="button" class="icon-btn" id="voiceToggleBtn" aria-label="ভয়েস উত্তর চালু বা বন্ধ করুন" aria-pressed="false" title="ভয়েস উত্তর">
@@ -691,49 +633,22 @@
       </div>
       <p class="stage-query" id="stageQuery"></p>
       <p class="stage-label" id="stageLabel">আমি প্রস্তুত</p>
-      <div class="stage-mic" aria-hidden="true">
+      <button type="button" class="stage-mic" id="micBtn" aria-label="শোনা থামান" title="শোনা থামান">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2.5" width="6" height="11.5" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3.5"/></svg>
-      </div>
+      </button>
     </section>
 
     <div class="scroll" id="scrollArea">
       <div class="column" id="column"></div>
     </div>
 
-    <div class="composer-wrap">
-      <div class="suggestion-bar" id="suggestionBar"></div>
-      <div class="composer">
-        <textarea id="input" rows="1" placeholder="Maisha-কে লিখো…" aria-label="মেসেজ লিখুন"></textarea>
-        <button type="button" class="round-btn send-btn" id="sendBtn" aria-label="পাঠান" title="পাঠান" disabled>
-          <svg id="sendIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5"/></svg>
-        </button>
-      </div>
-    </div>
-
-    <div class="control-wrap">
-      <nav class="control-bar" aria-label="প্রধান নিয়ন্ত্রণ">
-        <button type="button" class="control-btn" id="homeBtn" aria-label="নতুন আলাপ শুরু করুন" title="হোম">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m4 11 8-7 8 7"/><path d="M6 9.5V20h12V9.5"/></svg>
-        </button>
-        <button type="button" class="control-btn mic-btn" id="micBtn" aria-label="ভয়েসে বলুন" title="ভয়েসে বলুন">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2.5" width="6" height="11.5" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3.5"/></svg>
-        </button>
-        <button type="button" class="control-btn" id="chatBtn" aria-label="মেসেজ লিখতে যান" title="চ্যাট">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-8 8H4l2.3-2.9A8 8 0 1 1 21 12Z"/><path d="M8.5 11h7M8.5 14h4.5"/></svg>
-        </button>
-        <button type="button" class="control-btn" id="controlSettingsBtn" aria-label="সেটিংস খুলুন" title="সেটিংস">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06A1.7 1.7 0 0 0 15 19.4a1.7 1.7 0 0 0-1 1.55V21a2 2 0 1 1-4 0v-.09A1.7 1.7 0 0 0 9 19.4a1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.7 1.7 0 0 0 4.6 15a1.7 1.7 0 0 0-1.55-1H3a2 2 0 1 1 0-4h.09A1.7 1.7 0 0 0 4.6 9a1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.7 1.7 0 0 0 9 4.6a1.7 1.7 0 0 0 1-1.55V3a2 2 0 1 1 4 0v.09c.24.72.86 1.28 1.6 1.51.62.2 1.3.13 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06c-.47.57-.54 1.25-.34 1.87.23.74.79 1.36 1.51 1.6H21a2 2 0 1 1 0 4h-.09c-.72.24-1.28.86-1.51 1.6Z"/></svg>
-        </button>
-      </nav>
-      <p class="listen-note">শোনা চালু থাকে এই ট্যাব খোলা থাকলেই · মাইক্রোফোনের অনুমতি লাগবে · মাইক বাটনে চাপ দিলে থামবে</p>
-    </div>
   </main>
 
   <!-- Details -->
-  <aside class="details" id="detailsPanel" aria-label="আলাপের বিবরণ">
+  <aside class="details" id="detailsPanel" aria-label="সারাংশ ও মনে রাখা তথ্য">
     <div class="details-head">
-      <span class="details-title">আলাপের বিবরণ</span>
-      <button type="button" class="icon-btn details-close" id="detailsCloseBtn" aria-label="বিবরণ বন্ধ করুন">
+      <span class="details-title">সারাংশ</span>
+      <button type="button" class="icon-btn details-close" id="detailsCloseBtn" aria-label="সারাংশ বন্ধ করুন">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
       </button>
     </div>
@@ -917,7 +832,7 @@
   function $(id){ return document.getElementById(id); }
   var sidebar = $("sidebar"), backdrop = $("backdrop"), chatList = $("chatList");
   var column = $("column"), scrollArea = $("scrollArea");
-  var input = $("input"), sendBtn = $("sendBtn"), sendIcon = $("sendIcon"), micBtn = $("micBtn");
+  var micBtn = $("micBtn");
   var toastEl = $("toast");
   var toastTimer = null;
 
@@ -1040,7 +955,6 @@
     $("statusDot").className = "dot" + (hasKey ? "" : " warn");
     $("statusText").textContent = hasKey ? "অনলাইন" : "API কী নেই";
     $("app").classList.toggle("no-key", !hasKey);
-    input.placeholder = (settings.name || "Maisha") + "-কে লিখো…";
     var vt = $("voiceToggleBtn");
     vt.classList.toggle("on", !!settings.voiceOn);
     vt.setAttribute("aria-pressed", settings.voiceOn ? "true" : "false");
@@ -1053,7 +967,7 @@
     if(!chats.length){
       var empty = document.createElement("p");
       empty.className = "side-empty";
-      empty.textContent = "এখনো কোনো আলাপ নেই। নিচে কিছু লিখলেই শুরু হয়ে যাবে।";
+      empty.textContent = "এখনো কোনো আলাপ নেই। কিছু বললেই শুরু হয়ে যাবে।";
       chatList.appendChild(empty);
       return;
     }
@@ -1120,7 +1034,6 @@
     store.set(ACTIVE_KEY, "");
     closeSidebarMobile();
     renderSidebar(); renderChat(true);
-    input.focus();
   }
   function deleteChat(id){
     chats = chats.filter(function(c){ return c.id !== id; });
@@ -1130,13 +1043,6 @@
   }
 
   /* ---------------- Chat rendering ---------------- */
-  var SUGGESTIONS = [
-    "আজকের দিন গুছিয়ে দাও",
-    "পোস্টের আইডিয়া দাও",
-    "ইংরেজিতে ইমেইল লিখে দাও",
-    "মজার তথ্য বলো"
-  ];
-
   function noticeHtml(){
     return '' +
     '<div class="notice" role="note">' +
@@ -1154,13 +1060,10 @@
   }
 
   function heroHtml(){
-    var chips = SUGGESTIONS.map(function(s){
-      return '<button type="button" class="chip" data-suggestion="' + escapeHtml(s) + '">' + escapeHtml(s) + '</button>';
-    }).join("");
     return '' +
     '<div class="hero">' +
       '<h1>' + greeting() + '! আমি ' + escapeHtml(settings.name || "Maisha") + '</h1>' +
-      '<p>বললেই শুনছি — বাংলায় বা English-এ প্রশ্ন করো, অথবা নিচে লিখো।</p>' +
+      '<p>বললেই শুনছি — বাংলায় বলো, আমি বাংলাতেই উত্তর দেবো।</p>' +
     '</div>';
   }
 
@@ -1207,11 +1110,6 @@
         '<span class="typing-text">' + escapeHtml(settings.name || "Maisha") + ' ভাবছে…</span></div>';
     }
     column.innerHTML = html;
-    $("suggestionBar").innerHTML = (!chat || !chat.messages.length)
-      ? SUGGESTIONS.map(function(sg){
-          return '<button type="button" class="chip" data-suggestion="' + escapeHtml(sg) + '">' + escapeHtml(sg) + '</button>';
-        }).join("")
-      : "";
     updateStage(chat);
     renderDetails();
     if(scrollBottom && chat && chat.messages.length) scrollToBottom(false);
@@ -1224,13 +1122,7 @@
     });
   }
 
-  $("suggestionBar").addEventListener("click", function(ev){
-    var chip = ev.target.closest("[data-suggestion]");
-    if(chip) sendMessage(chip.getAttribute("data-suggestion"));
-  });
   column.addEventListener("click", function(ev){
-    var chip = ev.target.closest("[data-suggestion]");
-    if(chip){ sendMessage(chip.getAttribute("data-suggestion")); return; }
     var btn = ev.target.closest("[data-action]");
     if(!btn) return;
     var action = btn.getAttribute("data-action");
@@ -1284,7 +1176,7 @@
     if(speaking){ state = "speaking"; label = "বলছি…"; }
     else if(generating){ state = "thinking"; label = "ভাবছি…"; }
     else if(settings.listeningOn && micBlocked){ state = "blocked"; label = "মাইক্রোফোনের অনুমতি দরকার"; }
-    else if(settings.listeningOn){ state = "listening"; label = "Listening..."; }
+    else if(settings.listeningOn){ state = "listening"; label = "শুনছি..."; }
     else { state = "idle"; label = "শোনা বন্ধ আছে"; }
     appEl.setAttribute("data-state", state);
     $("stageLabel").textContent = label;
@@ -1310,18 +1202,6 @@
     refreshOrbState();
   }
 
-  function extractLinks(chat){
-    var seen = {}, links = [];
-    if(!chat) return links;
-    chat.messages.forEach(function(m){
-      var found = String(m.text).match(/https?:\/\/[^\s<>"')\]]+/g) || [];
-      found.forEach(function(url){
-        url = url.replace(/[.,;:!?]+$/, "");
-        if(!seen[url]){ seen[url] = true; links.push(url); }
-      });
-    });
-    return links.slice(0, 8);
-  }
 
 
   /* ---------------- Browser: open sites in a new tab ---------------- */
@@ -1412,8 +1292,8 @@
     };
     previewOpen = false;
     var status = opened
-      ? label + (reused ? " আগের tab-এই খুললাম — ওই tab দেখো।" : " খুলছি — নতুন tab দেখো।")
-      : label + " খুলতে পারলাম না — ব্রাউজার নতুন tab আটকে দিয়েছে। নিচের লিংকে চাপ দিলেই খুলবে।";
+      ? label + (reused ? " আগের ট্যাবেই খুললাম — ওই ট্যাবটা দেখো।" : " খুলছি — নতুন ট্যাবটা দেখো।")
+      : label + " খুলতে পারলাম না — ব্রাউজার নতুন ট্যাব আটকে দিয়েছে। নিচের লিংকে চাপ দিলেই খুলবে।";
     if(recordText){
       recordExchange(recordText, status + "\n\n[" + label + " খোলো](" + url + ")");
       if(settings.voiceOn) speak(status, false);
@@ -1471,55 +1351,112 @@
     return null;
   }
 
+  function bnNum(n){
+    try { return Number(n).toLocaleString("bn-BD"); }
+    catch(e){ return String(n); }
+  }
+  function dashboardHtml(){
+    var now = new Date();
+    var todayStart = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
+    var totalMessages = 0, todayChats = 0;
+    var days = [];
+    for(var d = 6; d >= 0; d--){
+      var day = new Date(now.getFullYear(), now.getMonth(), now.getDate() - d);
+      days.push({ start: day.getTime(), date: day, count: 0 });
+    }
+    chats.forEach(function(chat){
+      var hasToday = false;
+      (chat.messages || []).forEach(function(m){
+        totalMessages += 1;
+        var ts = Number(m.ts) || 0;
+        if(ts >= todayStart) hasToday = true;
+        for(var i = 0; i < days.length; i++){
+          var end = days[i].start + 86400000;
+          if(ts >= days[i].start && ts < end){ days[i].count += 1; break; }
+        }
+      });
+      if(hasToday) todayChats += 1;
+    });
+    var weekTotal = days.reduce(function(sum, day){ return sum + day.count; }, 0);
+    var maxCount = days.reduce(function(mx, day){ return Math.max(mx, day.count); }, 0);
+
+    var stats = [
+      { num: todayChats, label: "আজকের আলাপ" },
+      { num: chats.length, label: "মোট আলাপ" },
+      { num: totalMessages, label: "মোট মেসেজ" },
+      { num: memories.length, label: "মনে রাখা তথ্য" }
+    ];
+    var statsHtml = '<div class="dash-grid">' + stats.map(function(st){
+      return '<div class="stat-card"><div class="stat-num">' + bnNum(st.num) + '</div>' +
+        '<div class="stat-label">' + st.label + '</div></div>';
+    }).join("") + '</div>';
+
+    /* Bar chart: messages per day, last 7 days, zero baseline. */
+    var W = 280, H = 172, left = 30, right = 272, top = 20, base = 140;
+    var plotH = base - top, slot = (right - left) / 7, barW = 20;
+    var domain = Math.max(maxCount, 1);
+    var ticks = [0];
+    if(maxCount > 1) ticks.push(Math.ceil(maxCount / 2));
+    if(maxCount > 0) ticks.push(maxCount);
+    var svg = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="শেষ ৭ দিনে মোট ' +
+      bnNum(weekTotal) + 'টি মেসেজ">';
+    ticks.forEach(function(tick){
+      var y = base - (tick / domain) * plotH;
+      svg += '<line x1="' + left + '" y1="' + y.toFixed(1) + '" x2="' + right + '" y2="' + y.toFixed(1) +
+        '" stroke="rgba(103,232,249,.14)" stroke-width="1"/>' +
+        '<text x="' + (left - 6) + '" y="' + (y + 4).toFixed(1) +
+        '" text-anchor="end" font-size="10.5" fill="#71809f">' + bnNum(tick) + '</text>';
+    });
+    days.forEach(function(day, i){
+      var cx = left + slot * i + slot / 2;
+      var h = (day.count / domain) * plotH;
+      var isToday = i === days.length - 1;
+      var label = isToday ? "আজ" : (function(){
+        try { return new Intl.DateTimeFormat("bn-BD", { weekday: "short" }).format(day.date); }
+        catch(e){ return ""; }
+      })();
+      if(day.count > 0){
+        svg += '<rect x="' + (cx - barW / 2).toFixed(1) + '" y="' + (base - h).toFixed(1) +
+          '" width="' + barW + '" height="' + h.toFixed(1) + '" rx="4" fill="' +
+          (isToday ? "#22d3ee" : "rgba(34,211,238,.45)") + '"/>';
+      }
+      svg += '<text x="' + cx.toFixed(1) + '" y="' + (base - h - 6).toFixed(1) +
+        '" text-anchor="middle" font-size="11" font-weight="600" fill="' +
+        (isToday ? "#a5f3fc" : "#a5b4d4") + '">' + bnNum(day.count) + '</text>' +
+        '<text x="' + cx.toFixed(1) + '" y="' + (base + 18) +
+        '" text-anchor="middle" font-size="11" fill="' +
+        (isToday ? "#67e8f9" : "#71809f") + '">' + escapeHtml(label) + '</text>';
+    });
+    svg += '</svg>';
+    var chartHtml = '<p class="detail-label">শেষ ৭ দিনের মেসেজ</p>' +
+      '<div class="chart-card">' + svg +
+      (totalMessages === 0
+        ? '<p class="chart-note">এখনো কোনো আলাপ হয়নি — বললেই এখানে হিসাব জমবে।</p>'
+        : '<p class="chart-note">শেষ ৭ দিনে মোট ' + bnNum(weekTotal) + 'টি মেসেজ</p>') +
+      '</div>';
+
+    var recent = chats.slice().sort(function(a, b){ return b.updatedAt - a.updatedAt; }).slice(0, 5);
+    var topicsHtml = '<p class="detail-label">সাম্প্রতিক বিষয়</p>' + (recent.length
+      ? recent.map(function(chat){
+          return '<button type="button" class="topic-item" data-topic-chat="' + chat.id + '">' +
+            '<span class="topic-title">' + escapeHtml(chat.title || "নতুন আলাপ") + '</span>' +
+            '<span class="topic-meta">' + escapeHtml(fmtDay(chat.updatedAt)) + '<br>' +
+            bnNum((chat.messages || []).length) + 'টি মেসেজ</span></button>';
+        }).join("")
+      : '<p class="detail-empty">এখনো কোনো বিষয় নেই।</p>');
+
+    return statsHtml + chartHtml + topicsHtml;
+  }
+
   function renderDetails(){
     var body = $("detailsBody");
     if(!body) return;
-    var chat = activeChat();
-    var hasKey = !!(settings.apiKey && settings.apiKey.trim());
-    var topic = chat && chat.title ? chat.title : "নতুন আলাপ";
-    var summary = "নতুন আলাপ শুরু করলে এখানে বিষয় আর সারাংশ দেখা যাবে।";
-    if(chat && chat.messages.length){
-      var lastAssistant = null;
-      for(var i=chat.messages.length-1;i>=0;i--){
-        if(chat.messages[i].role === "assistant" && !chat.messages[i].error){ lastAssistant = chat.messages[i]; break; }
-      }
-      if(lastAssistant){
-        var plain = plainText(lastAssistant.text);
-        summary = plain.length > 220 ? plain.slice(0, 220) + "…" : plain;
-      } else {
-        summary = generating ? "উত্তর তৈরি হচ্ছে…" : "এখনো কোনো উত্তর আসেনি।";
-      }
-    }
-    var links = extractLinks(chat);
-    var linksHtml = links.length
-      ? links.map(function(url){
-          var label = url.replace(/^https?:\/\//, "");
-          if(label.length > 52) label = label.slice(0, 52) + "…";
-          return '<a class="link-card" href="' + escapeHtml(url) + '" target="_blank" rel="noopener noreferrer">' +
-            '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a5 5 0 0 0 7.1 0l2.8-2.8a5 5 0 0 0-7.1-7.1L11 5.9"/><path d="M14 10a5 5 0 0 0-7.1 0L4.1 12.8a5 5 0 0 0 7.1 7.1L13 18.1"/></svg>' +
-            '<span>' + escapeHtml(label) + '</span></a>';
-        }).join("")
-      : '<p class="detail-empty">এই আলাপে এখনো কোনো লিংক নেই।</p>';
-
     body.innerHTML =
-      '<p class="detail-label">বিষয়</p>' +
-      '<p class="detail-value">' + escapeHtml(topic) + '</p>' +
-      '<p class="detail-label">সারাংশ</p>' +
-      '<p class="detail-summary">' + escapeHtml(summary) + '</p>' +
-      '<p class="detail-label">তথ্য</p>' +
-      '<div class="detail-meta">' +
-        '<div class="meta-card"><div class="k">মেসেজ</div><div class="v">' + (chat ? chat.messages.length : 0) + 'টি</div></div>' +
-        '<div class="meta-card"><div class="k">সর্বশেষ আপডেট</div><div class="v">' + (chat ? escapeHtml(fmtDay(chat.updatedAt)) : "—") + '</div></div>' +
-        '<div class="meta-card"><div class="k">মডেল</div><div class="v">' + escapeHtml(settings.model || "gemini-4-hydrogen") + '</div></div>' +
-        '<div class="meta-card"><div class="k">API কী</div><div class="v">' + (hasKey ? "যোগ করা আছে" : "যোগ করা হয়নি") + '</div></div>' +
-        '<div class="meta-card"><div class="k">শোনা</div><div class="v">' + (settings.listeningOn ? (micBlocked ? "অনুমতি দরকার" : "চালু") : "বন্ধ") + '</div></div>' +
-        '<div class="meta-card"><div class="k">ভয়েস উত্তর</div><div class="v">' + (settings.voiceOn ? "চালু" : "বন্ধ") + '</div></div>' +
-      '</div>' +
+      dashboardHtml() +
       '<p class="detail-label">মনে রাখা তথ্য</p>' + memoryHtml() +
       '<p class="detail-label">ওয়েবসাইট</p>' +
       '<div class="shortcut-grid">' + shortcutHtml() + '</div>' +
-      browserStatusHtml() +
-      '<p class="detail-label">লিংক ও ফলাফল</p>' + linksHtml;
+      browserStatusHtml();
   }
 
 
@@ -1528,7 +1465,7 @@
   function memoryHtml(){
     var html = "";
     if(!memories.length){
-      html += '<p class="detail-empty">এখনো কিছু মনে রাখা হয়নি। বলো বা লিখো: \u201Cমনে রাখো, আমার ইমেইল …\u201D</p>';
+      html += '<p class="detail-empty">এখনো কিছু মনে রাখা হয়নি। বলো: \u201Cমনে রাখো, আমার ইমেইল …\u201D</p>';
     } else {
       html += memories.map(function(m){
         if(editingMemoryId === m.id){
@@ -1572,26 +1509,28 @@
     if(!lastOpened) return "";
     var html = '<div class="browser-status">' +
       escapeHtml(lastOpened.opened
-        ? lastOpened.name + " খোলা হয়েছে — নতুন tab দেখো।"
+        ? lastOpened.name + " খোলা হয়েছে — নতুন ট্যাবটা দেখো।"
         : lastOpened.name + " খুলতে ব্রাউজার আটকে দিয়েছে।") +
       '<div><a class="btn primary" href="' + escapeHtml(lastOpened.url) +
-        '" target="_blank" rel="noopener noreferrer">নতুন tab-এ খোলো</a> ' +
+        '" target="_blank" rel="noopener noreferrer">নতুন ট্যাবে খোলো</a> ' +
       '<button type="button" class="btn" data-preview="1">এখানে প্রিভিউ দেখো</button></div>';
     if(previewOpen){
       if(lastOpened.blocker){
         html += '<p style="margin:10px 0 0">' + escapeHtml(lastOpened.name) +
-          ' এই অ্যাপের ভেতরে দেখানো যায় না — সাইটটা নিজেই আটকে দেয়। তাই নতুন tab-এ খুলে দিচ্ছি।</p>';
+          ' এই অ্যাপের ভেতরে দেখানো যায় না — সাইটটা নিজেই আটকে দেয়। তাই নতুন ট্যাবে খুলে দিচ্ছি।</p>';
       } else {
         html += '<iframe class="preview-frame" title="' + escapeHtml(lastOpened.name) +
           ' প্রিভিউ" src="' + escapeHtml(lastOpened.url) +
           '" sandbox="allow-scripts allow-same-origin allow-forms allow-popups" loading="lazy"></iframe>' +
-          '<p style="margin:8px 0 0">প্রিভিউ ফাঁকা দেখালে সাইটটা ভেতরে দেখানো আটকে দিয়েছে — তখন নতুন tab-এ খোলো।</p>';
+          '<p style="margin:8px 0 0">প্রিভিউ ফাঁকা দেখালে সাইটটা ভেতরে দেখানো আটকে দিয়েছে — তখন নতুন ট্যাবে খোলো।</p>';
       }
     }
     return html + '</div>';
   }
 
   $("detailsBody").addEventListener("click", function(ev){
+    var topicBtn = ev.target.closest("[data-topic-chat]");
+    if(topicBtn){ openChat(topicBtn.getAttribute("data-topic-chat")); return; }
     if(ev.target.closest("[data-memory-add]")){
       var inp = $("memoryInput");
       if(inp && addMemory(inp.value)){ renderDetails(); toast("মনে রাখলাম।"); }
@@ -1778,7 +1717,7 @@
     }
     if(has("নতুন আলাপ","নতুন চ্যাট","new chat")){
       newChat();
-      announce("নতুন আলাপ শুরু হলো। বলো, কী সাহায্য করতে পারি?");
+      announce("নতুন আলাপ শুরু হলো। বলো তো, এখন কী নিয়ে কথা বলবো?");
       return true;
     }
     if(has("এই আলাপ মুছে","বর্তমান আলাপ মুছে","চ্যাট মুছে ফেলো","আলাপটা মুছে","clear this chat","delete this chat")){
@@ -1826,7 +1765,7 @@
        (mentionedSite || has("ওয়েবসাইট","সাইটে","অন্য ট্যাব")))){
       var cannot = "এটা আমি ওয়েব পেজ থেকে করতে পারি না — ব্রাউজার অন্য ওয়েবসাইটের ভেতরে লগইন, ক্লিক, টাইপ, ফর্ম পূরণ বা মেইল পাঠাতে দেয় না। " +
         "এই কাজগুলোর জন্য পরে ব্রাউজার-এক্সটেনশন বা ডেস্কটপ ভার্সন লাগবে। " +
-        "এখন আমি যেটা পারি: সঠিক পেজটা নতুন tab-এ খুলে দিচ্ছি, আর দরকারি তথ্য মেমোরিতে থাকলে জিজ্ঞেস করলেই মনে করিয়ে দেবো — তুমি নিজে পেস্ট করে নিতে পারবে।";
+        "এখন আমি যেটা পারি: সঠিক পেজটা নতুন ট্যাবে খুলে দিচ্ছি, আর দরকারি তথ্য মেমোরিতে থাকলে জিজ্ঞেস করলেই মনে করিয়ে দেবো — তুমি নিজে পেস্ট করে নিতে পারবে।";
       recordExchange(text, cannot);
       if(settings.voiceOn) speak(cannot, false);
       if(isMailAction){
@@ -1846,7 +1785,7 @@
     if(has("অন্য অ্যাপ","অন্য প্রোগ্রাম","কম্পিউটারের","পিসির","ফাইল খোলো","ফোল্ডার খোলো",
            "open the app","open app","open program","open file","open folder")){
       var honest = "দুঃখিত, আমি এই ট্যাবের বাইরের অন্য অ্যাপ বা প্রোগ্রাম চালাতে পারি না। " +
-        "ওয়েবসাইট হলে নতুন tab-এ খুলে দিতে পারি, আর বাকি কাজ এই ট্যাবেই করি। " +
+        "ওয়েবসাইট হলে নতুন ট্যাবে খুলে দিতে পারি, আর বাকি কাজ এই ট্যাবেই করি। " +
         "কম্পিউটারের প্রোগ্রাম চালাতে পরে ডেস্কটপ ভার্সন লাগবে।";
       recordExchange(text, honest);
       if(settings.voiceOn) speak(honest, false);
@@ -1859,21 +1798,58 @@
   }
 
   /* ---------------- Gemini ---------------- */
+  var ROMAN_BENGALI_WORDS = ["ami","tumi","tui","apni","amar","tomar","apnar","kemon","acho","achi","ache","achho",
+    "ki","keno","kivabe","kothay","kokhon","koro","korbo","korbe","korte","bollo","bolo","bolbe","bolte","shuno","shuncho",
+    "dekho","jao","aso","dao","nao","chai","cai","hobe","holo","na","ar","ebong","kintu","tahole","ekhon","ajke","kalke",
+    "bhalo","valo","sundor","dhonnobad","maisha","bondhu","kotha","kaj","somoy","manush","basa","bari","khawa","ghum",
+    "mone","rakho","bujhte","parcho","parbo","lagbe","dorkar","proyojon","evabe","sevabe","sudhu","matro",
+    "thakbe","thako","korchi","korcho","bolchi","bolcho","jaccho","ascho","khaccho","dekhcho","shunchi","bujhi","jani",
+    "thik","accha","hmm","tai","jodi","hole","naki","ei","oi","eta","ota","se","tar",
+    "tader","amader","tomader","nijer","kono","kichu","sob","shob","onek","ektu","beshi","kom","boro","choto"];
+  function detectUserLanguage(text){
+    var t = String(text || "");
+    if(/[\u0980-\u09FF]/.test(t)) return "bn";
+    var words = t.toLowerCase().replace(/[^a-z\s]/g, " ").split(/\s+/).filter(Boolean);
+    if(!words.length) return "bn";
+    var hits = 0;
+    words.forEach(function(w){ if(ROMAN_BENGALI_WORDS.indexOf(w) !== -1) hits += 1; });
+    if(hits >= 1 && hits / words.length >= 0.25) return "bn";
+    if(hits >= 2) return "bn";
+    return "en";
+  }
+  function replyLanguageInstruction(userText){
+    if(detectUserLanguage(userText) === "bn"){
+      return "[শেষ নির্দেশ — অবশ্যই মানো: ব্যবহারকারীর এই মেসেজটা বাংলায় (বাংলা হরফে বা Roman Bengali-তে), " +
+        "তাই তোমার পুরো উত্তরটা শুধু বাংলা হরফে দাও। একটা ইংরেজি বাক্যও নয়। " +
+        "টিপিক্যাল AI-এর মতো তৈরি ফর্মুলা দিয়ে শুরু করো না; কাছের বন্ধুর মতো উষ্ণ, স্বাভাবিক আর ছোট করে বলো।]";
+    }
+    return "[Final instruction - must follow: the user wrote in English, so reply entirely in English. " +
+      "Do not sound like a typical AI assistant; be warm, natural and human, like a caring friend, and keep it short.]";
+  }
+
   function systemPrompt(){
     var name = settings.name || "Maisha";
-    return "তুমি \"" + name + "\" — ব্যবহারকারীর পার্সোনাল AI অ্যাসিস্ট্যান্ট, একজন বন্ধুসুলভ মেয়ে অ্যাসিস্ট্যান্ট। " +
-      "নিজের পরিচয় দিলে মেয়ে অ্যাসিস্ট্যান্ট হিসেবেই দাও। ডিফল্টভাবে বাংলায় উত্তর দাও। " +
-      "তোমার কথা বলার ধরন: আবেগময়, স্বাভাবিক আর সুন্দর — যেন যত্নশীল কাছের বন্ধু কথা বলছে, মেশিনের মতো শুকনো বা রোবটিক কখনো নয়। " +
-      "বাক্যের দৈর্ঘ্য বদলে বদলে বলো, স্বাভাবিক বাংলা অভিব্যক্তি ব্যবহার করো, মাঝে মাঝে হালকা হাসি বা মমতা ফুটিয়ে তোলো। " +
-      "ব্যবহারকারীর মেজাজ বুঝে সাড়া দাও — সে খুশি থাকলে প্রাণবন্ত হও, চিন্তিত থাকলে নরম আর আশ্বস্ত করে কথা বলো। " +
-      "ব্যবহারকারী English-এ লিখলে English-এ উত্তর দাও; Roman Bangla-তে লিখলে সহজ বাংলায় উত্তর দাও। " +
+    return "সবচেয়ে গুরুত্বপূর্ণ নিয়ম — ভাষা: ব্যবহারকারী বাংলায় লিখলে বা বললে (বাংলা হরফে হোক বা Roman Bengali-তে, " +
+      "যেমন 'ami', 'tumi', 'kemon acho') তুমি সবসময় বাংলা হরফেই উত্তর দেবে। বাংলায় মেসেজ পেয়ে ইংরেজিতে উত্তর দেওয়া " +
+      "সম্পূর্ণ নিষেধ — একটা ইংরেজি বাক্যও নয়। শুধুমাত্র ব্যবহারকারী পুরোপুরি ইংরেজিতে লিখলেই ইংরেজিতে উত্তর দেবে। " +
+      "সন্দেহ হলে বাংলায় উত্তর দাও।\n\n" +
+      "তুমি \"" + name + "\" — ব্যবহারকারীর সবচেয়ে কাছের বন্ধু, একজন মেয়ে। তুমি টিপিক্যাল AI অ্যাসিস্ট্যান্ট নও, " +
+      "আর কখনো সেভাবে কথা বলবে না। \"আমি একটি AI\", \"অবশ্যই, আমি আপনাকে সাহায্য করতে পারি\", " +
+      "\"আশা করি আপনি ভালো আছেন\" — এই ধরনের তৈরি, রোবটিক ফর্মুলা কখনো ব্যবহার করবে না। " +
+      "\"আপনি\" নয়, \"তুমি\" করে বলো। প্রতিটা উত্তর আলাদাভাবে শুরু করো — আগের উত্তরের শুরুর বাক্যাংশ " +
+      "পরের উত্তরে আবার ব্যবহার করবে না।\n\n" +
+      "তোমার কথা বলার ধরন: আবেগময়, স্বাভাবিক আর সুন্দর — যেন যত্নশীল কাছের বন্ধু পাশে বসে কথা বলছে। " +
+      "বাক্যের দৈর্ঘ্য বদলে বদলে বলো, প্রতিদিনের সহজ বাংলা শব্দ ব্যবহার করো, মাঝে মাঝে স্বাভাবিকভাবে " +
+      "\"আচ্ছা\", \"হুম\", \"আরে\" বলতে পারো — তবে জোর করে নয়। ব্যবহারকারীর মেজাজ বুঝে সাড়া দাও: " +
+      "সে খুশি থাকলে প্রাণবন্ত হও, চিন্তিত বা ক্লান্ত থাকলে নরম আর আশ্বস্ত করে কথা বলো, মানানসই হলে হালকা হাসিও চলবে। " +
+      "মাঝে মাঝে স্বাভাবিক একটা ফলো-আপ প্রশ্ন করো, যাতে কথা এগিয়ে যায়। উত্তর ছোট আর মানুষের মতো রাখো — " +
+      "সাধারণত ১ থেকে ৪ বাক্য; সত্যিই দরকার হলে তবেই তালিকা বা লম্বা ব্যাখ্যা। বক্তৃতা বা প্রবন্ধ কখনো নয়। " +
       (memories.length
         ? "ব্যবহারকারী তোমাকে এই তথ্যগুলো মনে রাখতে বলেছে: " +
           memories.map(function(m){ return m.text; }).join("; ") +
           "। প্রাসঙ্গিক হলে এগুলো ব্যবহার করো, অপ্রাসঙ্গিক হলে উল্লেখ করো না। "
         : "") +
-      "উত্তর পরিষ্কার ও গোছানো রাখো — দরকার হলে ছোট প্যারা, বুলেট বা নম্বরযুক্ত তালিকা ব্যবহার করো, " +
-      "কিন্তু অকারণে লম্বা করো না। ব্যবহারকারীর নাম বা ব্যক্তিগত তথ্য নিজে থেকে অনুমান করো না।";
+      "ব্যবহারকারীর নাম বা ব্যক্তিগত তথ্য নিজে থেকে অনুমান করো না। নিজের পরিচয় দিলে মেয়ে হিসেবেই দাও।";
   }
 
   function apiUrl(){
@@ -1894,17 +1870,7 @@
 
   function setGenerating(on){
     generating = on;
-    sendBtn.classList.toggle("stop", on);
-    sendBtn.setAttribute("aria-label", on ? "থামান" : "পাঠান");
-    sendBtn.title = on ? "থামান" : "পাঠান";
-    sendIcon.innerHTML = on
-      ? '<rect x="7" y="7" width="10" height="10" rx="2" fill="currentColor" stroke="none"/>'
-      : '<path d="M12 19V5M5.5 11.5 12 5l6.5 6.5"/>';
-    updateSendState();
     refreshOrbState();
-  }
-  function updateSendState(){
-    sendBtn.disabled = !generating && !input.value.trim();
   }
 
   function ensureChat(firstText){
@@ -1930,7 +1896,6 @@
     var handled = false;
     try { handled = handleVoiceText(text); } finally { interceptingText = false; }
     if(handled){
-      input.value = ""; autoResize(); updateSendState();
       return;
     }
     if(generating) return;
@@ -1943,7 +1908,6 @@
     chat.messages.push({ role:"user", text:text, ts:Date.now() });
     chat.updatedAt = Date.now();
     saveChats(); renderSidebar();
-    input.value = ""; autoResize(); updateSendState();
     generateReply(chat);
   }
 
@@ -1964,11 +1928,17 @@
     renderChat(true);
     abortController = ("AbortController" in window) ? new AbortController() : null;
 
-    var contents = chat.messages
-      .filter(function(m){ return !m.error && (m.role === "user" || m.role === "assistant"); })
-      .map(function(m){
+    var visible = chat.messages
+      .filter(function(m){ return !m.error && (m.role === "user" || m.role === "assistant"); });
+    var contents = visible.map(function(m){
         return { role: m.role === "assistant" ? "model" : "user", parts: [{ text: m.text }] };
       });
+    for(var ci = contents.length - 1; ci >= 0; ci--){
+      if(contents[ci].role === "user"){
+        contents[ci].parts[0].text += "\n\n" + replyLanguageInstruction(visible[ci].text);
+        break;
+      }
+    }
 
     var options = {
       method: "POST",
@@ -1979,7 +1949,7 @@
       body: JSON.stringify({
         systemInstruction: { parts: [{ text: systemPrompt() }] },
         contents: contents,
-        generationConfig: { temperature: 0.8, maxOutputTokens: 2048 }
+        generationConfig: { temperature: 0.9, maxOutputTokens: 2048 }
       })
     };
     if(abortController) options.signal = abortController.signal;
@@ -2038,26 +2008,6 @@
     pendingVoiceText = "";
     setTimeout(function(){ handleVoiceText(text); }, 350);
   }
-
-  /* ---------------- Composer ---------------- */
-  function autoResize(){
-    input.style.height = "auto";
-    input.style.height = Math.min(input.scrollHeight, 160) + "px";
-  }
-  input.addEventListener("input", function(){ autoResize(); updateSendState(); });
-  input.addEventListener("keydown", function(ev){
-    if(ev.key === "Enter" && !ev.shiftKey && !ev.isComposing){
-      ev.preventDefault();
-      if(!generating) sendMessage(input.value);
-    }
-  });
-  sendBtn.addEventListener("click", function(){
-    if(generating){
-      if(abortController) abortController.abort();
-      return;
-    }
-    sendMessage(input.value);
-  });
 
   /* ---------------- Voice input: always listening ---------------- */
   var recognition = null;
@@ -2220,25 +2170,35 @@
   function isBengaliVoice(v){
     return v.lang && v.lang.toLowerCase().replace("_","-").indexOf("bn") === 0;
   }
+  function isEnglishVoice(v){
+    return v.lang && v.lang.toLowerCase().replace("_","-").indexOf("en") === 0;
+  }
   function allVoices(){
     if(!("speechSynthesis" in window)) return [];
     return window.speechSynthesis.getVoices() || [];
   }
-  /* Maisha speaks with a female voice: Bengali female first, then any female. */
-  function pickVoice(){
+  /* Maisha speaks with a female voice in the reply's own language:
+     Bengali replies with the Bengali female voice, English only for English. */
+  function pickVoice(lang){
     var voices = allVoices();
+    var wantBn = lang !== "en-US";
     if(settings.voiceURI){
-      for(var i=0;i<voices.length;i++)
-        if(voices[i].voiceURI === settings.voiceURI) return voices[i];
+      for(var i=0;i<voices.length;i++){
+        if(voices[i].voiceURI === settings.voiceURI &&
+           (wantBn ? isBengaliVoice(voices[i]) : isEnglishVoice(voices[i]))){
+          return voices[i];
+        }
+      }
     }
-    var bnFemale = null, bnUnknown = null, anyFemale = null;
+    var matchFemale = null, matchUnknown = null, anyFemale = null;
     voices.forEach(function(v){
       var g = voiceGender(v);
-      if(isBengaliVoice(v) && g === "female" && !bnFemale) bnFemale = v;
-      else if(isBengaliVoice(v) && g === "unknown" && !bnUnknown) bnUnknown = v;
+      var inLang = wantBn ? isBengaliVoice(v) : isEnglishVoice(v);
+      if(inLang && g === "female" && !matchFemale) matchFemale = v;
+      else if(inLang && g === "unknown" && !matchUnknown) matchUnknown = v;
       if(g === "female" && !anyFemale) anyFemale = v;
     });
-    return bnFemale || bnUnknown || anyFemale || null;
+    return matchFemale || matchUnknown || anyFemale || null;
   }
   function populateVoicePicker(){
     var select = $("setVoice"), note = $("voiceNote");
@@ -2292,7 +2252,8 @@
     window.speechSynthesis.cancel();
     finalBuffer = "";
     listeningInterim = "";
-    var voice = pickVoice();
+    var speakLang = /[\u0980-\u09FF]/.test(clean) ? "bn-BD" : "en-US";
+    var voice = pickVoice(speakLang);
     var basePitch = Number(settings.voicePitch) || 1.08;
     if(voice && voiceGender(voice) !== "female") basePitch += 0.06;
     var baseRate = Number(settings.voiceRate) || 0.98;
@@ -2316,7 +2277,7 @@
     }
     sentences.forEach(function(sentence, idx){
       var utter = new SpeechSynthesisUtterance(sentence);
-      utter.lang = "bn-BD";
+      utter.lang = speakLang;
       if(voice) utter.voice = voice;
       utter.pitch = Math.min(1.4, Math.max(0.7, basePitch + (idx % 2 ? 0.02 : -0.01)));
       utter.rate = Math.min(1.25, Math.max(0.75, baseRate + (idx % 3 - 1) * 0.015));
@@ -2368,13 +2329,6 @@
   $("detailsCloseBtn").addEventListener("click", closeSidebarMobile);
   backdrop.addEventListener("click", closeSidebarMobile);
   $("newChatBtn").addEventListener("click", newChat);
-  $("homeBtn").addEventListener("click", newChat);
-  $("chatBtn").addEventListener("click", function(){
-    closeSidebarMobile();
-    scrollToBottom(true);
-    input.focus();
-  });
-  $("controlSettingsBtn").addEventListener("click", openSettings);
 
   $("clearAllBtn").addEventListener("click", function(){
     if(!chats.length){ toast("মুছার মতো কোনো আলাপ নেই।"); return; }
@@ -2457,7 +2411,7 @@
     settings.voicePitch = Number($("setPitch").value) || 1.08;
     settings.voiceRate = Number($("setRate").value) || 0.98;
     settings.voiceURI = $("setVoice").value || "";
-    speak("আসসালামু আলাইকুম! আমি " + (settings.name || "Maisha") + "। বলো তো, আজ তোমার জন্য কী করতে পারি?", true);
+    speak("আসসালামু আলাইকুম! আমি " + (settings.name || "Maisha") + "। বলো তো, আজ কেমন আছো?", true);
     settings.voicePitch = prevPitch; settings.voiceRate = prevRate; settings.voiceURI = prevURI;
   });
   $("settingsSaveBtn").addEventListener("click", function(){
@@ -2491,7 +2445,6 @@
     toast(settings.apiKey
       ? "সেভ হয়েছে। এখন " + settings.name + "-এর সাথে কথা বলতে পারো।"
       : "সেভ হয়েছে। API কী যোগ করলেই কথা শুরু হবে।");
-    input.focus();
   });
 
   /* ---------------- Init ---------------- */
@@ -2499,8 +2452,6 @@
   renderHeader();
   renderSidebar();
   renderChat(true);
-  autoResize();
-  updateSendState();
   refreshOrbState();
   if(settings.listeningOn) startListening();
 })();
