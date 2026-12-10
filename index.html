@@ -529,7 +529,7 @@
     font-family:inherit;font-size:15.5px;
   }
   .field input::placeholder{color:var(--faint)}
-  .field input:focus{border-color:rgba(34,211,238,.65);outline:none;box-shadow:0 0 0 3px rgba(34,211,238,.15)}
+  .field input:focus,.field select:focus{border-color:rgba(34,211,238,.65);outline:none;box-shadow:0 0 0 3px rgba(34,211,238,.15)}
   .eye-btn{
     flex:0 0 auto;width:48px;min-height:48px;border-radius:13px;border:1px solid var(--border-strong);
     background:var(--bg-2);color:var(--muted);display:grid;place-items:center;
@@ -774,13 +774,12 @@
 
     <div class="field">
       <label for="setModel">মডেল</label>
-      <input type="text" id="setModel" list="modelList" placeholder="gemini-2.0-flash" autocomplete="off" spellcheck="false" />
-      <datalist id="modelList">
-        <option value="gemini-2.0-flash"></option>
-        <option value="gemini-2.5-flash"></option>
-        <option value="gemini-2.5-flash-lite"></option>
-        <option value="gemini-1.5-flash"></option>
-      </datalist>
+      <select id="setModel">
+        <option value="gemini-4-hydrogen" selected>Gemini 4 Hydrogen</option>
+        <option value="gemini-2.5-flash">gemini-2.5-flash</option>
+        <option value="gemini-2.0-flash">gemini-2.0-flash</option>
+      </select>
+      <p class="hint">মডেলের নাম ছোট হাতের হয়, যেমন gemini-4-hydrogen</p>
     </div>
 
     <div class="field">
@@ -860,10 +859,11 @@
     }
   };
 
+  var VALID_MODELS = ["gemini-4-hydrogen", "gemini-2.5-flash", "gemini-2.0-flash"];
   var DEFAULTS = {
     name: "Maisha",
     apiKey: "",
-    model: "gemini-2.0-flash",
+    model: "gemini-4-hydrogen",
     baseUrl: "",
     voiceOn: true,
     listeningOn: true,
@@ -880,6 +880,7 @@
     try {
       var parsed = JSON.parse(raw) || {};
       if(!parsed.nameMigrated && parsed.name === "বন্ধু") parsed.name = "Maisha";
+      if(VALID_MODELS.indexOf(parsed.model) === -1) parsed.model = "gemini-4-hydrogen";
       return Object.assign({}, DEFAULTS, parsed);
     } catch(e){ return Object.assign({}, DEFAULTS); }
   }
@@ -1509,7 +1510,7 @@
       '<div class="detail-meta">' +
         '<div class="meta-card"><div class="k">মেসেজ</div><div class="v">' + (chat ? chat.messages.length : 0) + 'টি</div></div>' +
         '<div class="meta-card"><div class="k">সর্বশেষ আপডেট</div><div class="v">' + (chat ? escapeHtml(fmtDay(chat.updatedAt)) : "—") + '</div></div>' +
-        '<div class="meta-card"><div class="k">মডেল</div><div class="v">' + escapeHtml(settings.model || "gemini-2.0-flash") + '</div></div>' +
+        '<div class="meta-card"><div class="k">মডেল</div><div class="v">' + escapeHtml(settings.model || "gemini-4-hydrogen") + '</div></div>' +
         '<div class="meta-card"><div class="k">API কী</div><div class="v">' + (hasKey ? "যোগ করা আছে" : "যোগ করা হয়নি") + '</div></div>' +
         '<div class="meta-card"><div class="k">শোনা</div><div class="v">' + (settings.listeningOn ? (micBlocked ? "অনুমতি দরকার" : "চালু") : "বন্ধ") + '</div></div>' +
         '<div class="meta-card"><div class="k">ভয়েস উত্তর</div><div class="v">' + (settings.voiceOn ? "চালু" : "বন্ধ") + '</div></div>' +
@@ -1878,14 +1879,14 @@
   function apiUrl(){
     var base = (settings.baseUrl || "").trim().replace(/\/+$/, "");
     if(!base) base = "https://generativelanguage.googleapis.com/v1beta";
-    var model = (settings.model || "gemini-2.0-flash").trim().replace(/^models\//, "");
+    var model = VALID_MODELS.indexOf(settings.model) !== -1 ? settings.model : "gemini-4-hydrogen";
     return base + "/models/" + encodeURIComponent(model) + ":generateContent";
   }
 
   function friendlyError(status, detail){
     if(status === 400) return "অনুরোধটা ঠিকমতো যায়নি। API কী আর মডেলের নামটা সেটিংসে যাচাই করে দেখো।";
     if(status === 401 || status === 403) return "API কীটা গ্রহণ করা হয়নি। সেটিংসে সঠিক কী বসানো আছে কিনা দেখে নাও।";
-    if(status === 404) return "এই মডেলটা পাওয়া যায়নি। সেটিংসে মডেলের নাম বদলে gemini-2.0-flash দিয়ে চেষ্টা করো।";
+    if(status === 404) return "এই মডেলটা পাওয়া যায়নি। সেটিংসে মডেলের নাম বদলে gemini-4-hydrogen দিয়ে চেষ্টা করো।";
     if(status === 429) return "আজকের ফ্রি লিমিট শেষ হয়ে গেছে মনে হচ্ছে। কিছুক্ষণ পরে আবার চেষ্টা করো।";
     if(status >= 500) return "Google-এর সার্ভারে সাময়িক সমস্যা হচ্ছে। একটু পরে আবার চেষ্টা করো।";
     return "কিছু একটা সমস্যা হয়েছে, উত্তর আনা যায়নি।" + (detail ? " (" + detail + ")" : "");
@@ -2404,7 +2405,7 @@
     $("setName").value = settings.name || "";
     $("setKey").value = settings.apiKey || "";
     $("setKey").type = "password";
-    $("setModel").value = settings.model || "gemini-2.0-flash";
+    $("setModel").value = VALID_MODELS.indexOf(settings.model) !== -1 ? settings.model : "gemini-4-hydrogen";
     $("setBase").value = settings.baseUrl || "";
     $("setFavourites").value = (settings.favourites || []).map(function(f){
       return f.name + " | " + f.url;
@@ -2468,7 +2469,7 @@
     }
     settings.name = $("setName").value.trim() || "Maisha";
     settings.apiKey = $("setKey").value.trim();
-    settings.model = $("setModel").value.trim().replace(/^models\//, "") || "gemini-2.0-flash";
+    settings.model = VALID_MODELS.indexOf($("setModel").value) !== -1 ? $("setModel").value : "gemini-4-hydrogen";
     settings.baseUrl = base.replace(/\/+$/, "");
     settings.voiceURI = $("setVoice").value || "";
     settings.voicePitch = Number($("setPitch").value) || 1.08;
